@@ -472,12 +472,16 @@ html[data-visual-mode="arcadia"] .top-bar {
   border-bottom: 2px solid var(--arc-gold-line) !important;
   color: var(--arc-ink-light) !important;
 }
+html[data-visual-mode="arcadia"] .stage-switcher {
+  background: rgba(14, 22, 40, 0.78) !important;
+  border: 1.5px solid var(--arc-gold-line) !important;
+}
 html[data-visual-mode="arcadia"] .short-instruction {
   color: var(--arc-gold-bright) !important;
 }
 html[data-visual-mode="arcadia"] .stage-pill:not(.active) {
   background: rgba(255, 246, 222, 0.1) !important;
-  color: var(--arc-ink-sky) !important;
+  color: var(--arc-ink-light) !important;
   border: 1px solid var(--arc-gold-line) !important;
 }
 
