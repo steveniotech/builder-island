@@ -1,0 +1,492 @@
+/* =============================================================================
+ * Arcadia Design System — Shared RPG Theme Layer for Connected io Tech Courses
+ * Strictly scoped to html[data-visual-mode="arcadia"]!
+ * Standalone Mode (default) renders 100% original blue-and-white course UI.
+ * Requires: arcadia-tokens.css loaded before this file.
+ * ============================================================================= */
+
+html[data-visual-mode="arcadia"] {
+  color-scheme: dark light;
+  background: var(--arc-navy-deep);
+  color: var(--arc-ink-light);
+  font-family: var(--arc-font-body);
+}
+
+html[data-visual-mode="arcadia"] body {
+  background:
+    radial-gradient(ellipse at 18% 0%, var(--arc-bg-glow-1), transparent 52%),
+    radial-gradient(ellipse at 85% 18%, var(--arc-bg-glow-2), transparent 46%),
+    linear-gradient(180deg, var(--arc-navy-deep) 0%, var(--arc-navy-base) 48%, var(--arc-navy-deep) 100%);
+  color: var(--arc-ink-light);
+  font-family: var(--arc-font-body);
+  min-height: 100vh;
+}
+
+/* Focus Ring */
+html[data-visual-mode="arcadia"] a:focus-visible,
+html[data-visual-mode="arcadia"] button:focus-visible,
+html[data-visual-mode="arcadia"] input:focus-visible,
+html[data-visual-mode="arcadia"] select:focus-visible,
+html[data-visual-mode="arcadia"] textarea:focus-visible,
+html[data-visual-mode="arcadia"] summary:focus-visible {
+  outline: 3px solid var(--arc-gold-bright) !important;
+  outline-offset: 3px;
+  box-shadow: none !important;
+}
+
+/* Display Serif ONLY on headings — NEVER on questions, answers, reading text, or code */
+html[data-visual-mode="arcadia"] h1,
+html[data-visual-mode="arcadia"] h2,
+html[data-visual-mode="arcadia"] h3 {
+  font-family: var(--arc-font-display);
+  color: var(--arc-gold-bright);
+}
+
+html[data-visual-mode="arcadia"] .card h1,
+html[data-visual-mode="arcadia"] .card h2,
+html[data-visual-mode="arcadia"] .card h3,
+html[data-visual-mode="arcadia"] .module-card h2,
+html[data-visual-mode="arcadia"] .module-card h3,
+html[data-visual-mode="arcadia"] .practice-card h1,
+html[data-visual-mode="arcadia"] .practice-card h2,
+html[data-visual-mode="arcadia"] .practice-card h3,
+html[data-visual-mode="arcadia"] .unit-card h2,
+html[data-visual-mode="arcadia"] .unit-card h3,
+html[data-visual-mode="arcadia"] .reading h1,
+html[data-visual-mode="arcadia"] .reading h2,
+html[data-visual-mode="arcadia"] .reading h3,
+html[data-visual-mode="arcadia"] .task-card h1,
+html[data-visual-mode="arcadia"] .task-card h2,
+html[data-visual-mode="arcadia"] .task-card h3,
+html[data-visual-mode="arcadia"] .panel h2,
+html[data-visual-mode="arcadia"] .panel h3,
+html[data-visual-mode="arcadia"] .settings h2,
+html[data-visual-mode="arcadia"] .settings h3,
+html[data-visual-mode="arcadia"] dialog h2,
+html[data-visual-mode="arcadia"] dialog h3 {
+  color: var(--arc-ink-navy);
+}
+
+/* Keep question stems & reading instructions clean sans-serif */
+html[data-visual-mode="arcadia"] .question-text,
+html[data-visual-mode="arcadia"] .prompt-text,
+html[data-visual-mode="arcadia"] #passage,
+html[data-visual-mode="arcadia"] .choice,
+html[data-visual-mode="arcadia"] .sentence-choice,
+html[data-visual-mode="arcadia"] .hint,
+html[data-visual-mode="arcadia"] .feedback,
+html[data-visual-mode="arcadia"] label,
+html[data-visual-mode="arcadia"] p,
+html[data-visual-mode="arcadia"] li {
+  font-family: var(--arc-font-body);
+}
+
+/* =============================================================================
+ * Academy Navigation Header (.site-header & .lab-header)
+ * ============================================================================= */
+html[data-visual-mode="arcadia"] .site-header,
+html[data-visual-mode="arcadia"] .lab-header {
+  background: linear-gradient(180deg, rgba(28, 44, 76, 0.96), rgba(18, 29, 52, 0.98)) !important;
+  border: 2px solid var(--arc-gold) !important;
+  border-top: 0 !important;
+  border-radius: 0 0 var(--arc-radius-lg) var(--arc-radius-lg) !important;
+  box-shadow: var(--arc-shadow-panel);
+  color: var(--arc-ink-light);
+}
+
+html[data-visual-mode="arcadia"] .lab-header + .site-header {
+  border-radius: var(--arc-radius-md) !important;
+  border-top: 2px solid var(--arc-gold) !important;
+  margin: 12px auto 0;
+  max-width: 1248px;
+}
+
+html[data-visual-mode="arcadia"] .brand {
+  padding: 5px 12px;
+  border-radius: 12px;
+  background: var(--arc-parchment-soft);
+  border: 1.5px solid var(--arc-gold);
+}
+html[data-visual-mode="arcadia"] .brand-logo {
+  background: transparent;
+}
+
+html[data-visual-mode="arcadia"] .brand-mark {
+  background: linear-gradient(180deg, #243c6b, #17284a) !important;
+  color: var(--arc-gold-bright) !important;
+  border: 2px solid var(--arc-gold) !important;
+}
+
+html[data-visual-mode="arcadia"] .site-header .eyebrow,
+html[data-visual-mode="arcadia"] .site-header p,
+html[data-visual-mode="arcadia"] .lab-header .save-status,
+html[data-visual-mode="arcadia"] .sync-status,
+html[data-visual-mode="arcadia"] main > .eyebrow,
+html[data-visual-mode="arcadia"] main > p.quiet,
+html[data-visual-mode="arcadia"] .hero p,
+html[data-visual-mode="arcadia"] .hero .eyebrow,
+html[data-visual-mode="arcadia"] .progress {
+  color: var(--arc-ink-sky);
+}
+
+/* Header Buttons & Return to Arcadia Pill */
+html[data-visual-mode="arcadia"] .arcadia-return-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 8px 15px;
+  border-radius: var(--arc-radius-pill);
+  border: 2px solid var(--arc-arcane-cyan);
+  background: linear-gradient(180deg, rgba(24, 58, 92, 0.94), rgba(15, 36, 62, 0.98));
+  color: #dcf7ff;
+  font: 800 13px/1.2 var(--arc-font-body);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(6, 10, 22, 0.38);
+  transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+}
+html[data-visual-mode="arcadia"] .arcadia-return-pill:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(180deg, rgba(34, 78, 122, 0.96), rgba(20, 49, 84, 0.98));
+  border-color: #a6ecff;
+}
+
+html[data-visual-mode="arcadia"] .hub-link {
+  border-radius: var(--arc-radius-pill) !important;
+  border: 2px solid var(--arc-gold) !important;
+  background: linear-gradient(180deg, #2a4270, #1b2d52) !important;
+  color: var(--arc-gold-bright) !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 10px rgba(6, 10, 22, 0.32);
+}
+html[data-visual-mode="arcadia"] .hub-link:hover {
+  background: linear-gradient(180deg, #35548c, #233a66) !important;
+}
+
+html[data-visual-mode="arcadia"] .site-header .quiet,
+html[data-visual-mode="arcadia"] .lab-header button:not(.arcadia-return-pill),
+html[data-visual-mode="arcadia"] .header-actions button:not(.arcadia-return-pill) {
+  border-radius: var(--arc-radius-pill);
+  background: rgba(255, 246, 222, 0.1) !important;
+  color: var(--arc-ink-light) !important;
+  border: 1.5px solid rgba(230, 185, 92, 0.6) !important;
+  font-weight: 700;
+}
+html[data-visual-mode="arcadia"] .site-header .quiet:hover:not(:disabled),
+html[data-visual-mode="arcadia"] .lab-header button:not(.arcadia-return-pill):hover:not(:disabled),
+html[data-visual-mode="arcadia"] .header-actions button:not(.arcadia-return-pill):hover:not(:disabled) {
+  background: rgba(255, 246, 222, 0.2) !important;
+}
+
+/* Stars & Points Pills */
+html[data-visual-mode="arcadia"] .stars,
+html[data-visual-mode="arcadia"] #practice-points {
+  background: rgba(230, 185, 92, 0.18) !important;
+  border: 1.5px solid var(--arc-gold) !important;
+  color: var(--arc-gold-bright) !important;
+  border-radius: var(--arc-radius-pill) !important;
+  font-weight: 800;
+}
+
+/* =============================================================================
+ * Storybook Parchment Surfaces (Lessons, Quizzes, Reading, Panels, Modals)
+ * ============================================================================= */
+html[data-visual-mode="arcadia"] .card,
+html[data-visual-mode="arcadia"] .module-card,
+html[data-visual-mode="arcadia"] .practice-card,
+html[data-visual-mode="arcadia"] .unit-card,
+html[data-visual-mode="arcadia"] .reading,
+html[data-visual-mode="arcadia"] .task-card,
+html[data-visual-mode="arcadia"] .panel,
+html[data-visual-mode="arcadia"] .settings,
+html[data-visual-mode="arcadia"] .account-panel,
+html[data-visual-mode="arcadia"] .summary,
+html[data-visual-mode="arcadia"] dialog {
+  background: linear-gradient(180deg, var(--arc-parchment-top) 0%, var(--arc-parchment-bot) 100%) !important;
+  color: var(--arc-ink-dark) !important;
+  border: 3px solid var(--arc-oak-border) !important;
+  border-radius: var(--arc-radius-lg) !important;
+  box-shadow: var(--arc-shadow-card) !important;
+}
+
+html[data-visual-mode="arcadia"] .module-card:hover,
+html[data-visual-mode="arcadia"] .unit-card:hover:not(.locked) {
+  transform: translateY(-3px);
+  border-color: #9e6b2b !important;
+  box-shadow: var(--arc-shadow-card-hover) !important;
+}
+
+html[data-visual-mode="arcadia"] .unit-card.locked {
+  background: linear-gradient(180deg, #dfd6c1, #cfc3aa) !important;
+  opacity: 0.85;
+}
+
+html[data-visual-mode="arcadia"] .card p,
+html[data-visual-mode="arcadia"] .module-card p,
+html[data-visual-mode="arcadia"] .practice-card p,
+html[data-visual-mode="arcadia"] .unit-card p,
+html[data-visual-mode="arcadia"] .reading p,
+html[data-visual-mode="arcadia"] .task-card p,
+html[data-visual-mode="arcadia"] .panel p,
+html[data-visual-mode="arcadia"] .settings p,
+html[data-visual-mode="arcadia"] .summary span,
+html[data-visual-mode="arcadia"] .summary strong,
+html[data-visual-mode="arcadia"] .module-number,
+html[data-visual-mode="arcadia"] .card .eyebrow,
+html[data-visual-mode="arcadia"] .practice-card .eyebrow,
+html[data-visual-mode="arcadia"] .reading .eyebrow,
+html[data-visual-mode="arcadia"] .task-card .eyebrow,
+html[data-visual-mode="arcadia"] .panel .eyebrow {
+  color: var(--arc-ink-dark);
+}
+
+html[data-visual-mode="arcadia"] .summary strong,
+html[data-visual-mode="arcadia"] .card a,
+html[data-visual-mode="arcadia"] .panel a {
+  color: var(--arc-ink-navy);
+}
+
+html[data-visual-mode="arcadia"] .summary > div {
+  border-right-color: rgba(139, 92, 48, 0.35) !important;
+}
+
+/* Lesson Icons & Status Pills */
+html[data-visual-mode="arcadia"] .module-icon,
+html[data-visual-mode="arcadia"] .unit-icon {
+  background: linear-gradient(180deg, #243c6b, #17284a) !important;
+  color: var(--arc-gold-bright) !important;
+  border: 2px solid var(--arc-gold);
+}
+html[data-visual-mode="arcadia"] .module-card:nth-child(4n+2) .module-icon,
+html[data-visual-mode="arcadia"] .unit-card:nth-child(3n+2) .unit-icon {
+  background: linear-gradient(180deg, #1d6447, #12442f) !important;
+  color: #d7ffe9 !important;
+}
+html[data-visual-mode="arcadia"] .module-card:nth-child(4n+3) .module-icon,
+html[data-visual-mode="arcadia"] .unit-card:nth-child(3n) .unit-icon {
+  background: linear-gradient(180deg, #7c4215, #562b0b) !important;
+  color: #ffe285 !important;
+}
+
+html[data-visual-mode="arcadia"] .status,
+html[data-visual-mode="arcadia"] .mode-tag,
+html[data-visual-mode="arcadia"] .coming-soon {
+  background: rgba(35, 88, 168, 0.12) !important;
+  color: var(--arc-ink-navy) !important;
+  border: 1px solid rgba(35, 88, 168, 0.3);
+  border-radius: var(--arc-radius-pill);
+  font-weight: 800;
+}
+html[data-visual-mode="arcadia"] .complete .status,
+html[data-visual-mode="arcadia"] .maker-badge {
+  background: var(--arc-emerald-bg) !important;
+  color: var(--arc-emerald-ink) !important;
+  border: 1px solid var(--arc-emerald-border) !important;
+}
+html[data-visual-mode="arcadia"] .progress .status {
+  background: var(--arc-amber-bg) !important;
+  color: var(--arc-amber-ink) !important;
+  border: 1px solid var(--arc-amber-border) !important;
+}
+
+/* =============================================================================
+ * RPG Action Buttons (Check Answer, Read Hint, Next, Navigation)
+ * ============================================================================= */
+html[data-visual-mode="arcadia"] .primary,
+html[data-visual-mode="arcadia"] .button-primary,
+html[data-visual-mode="arcadia"] .account-form button,
+html[data-visual-mode="arcadia"] .stage-pill.active {
+  background: linear-gradient(180deg, #ffe078, #ebb02e) !important;
+  color: #1a2742 !important;
+  border: 2px solid var(--arc-oak-border) !important;
+  border-radius: var(--arc-radius-pill) !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 10px rgba(74, 46, 16, 0.25), inset 0 1px 0 rgba(255, 252, 232, 0.72) !important;
+}
+html[data-visual-mode="arcadia"] .primary:hover:not(:disabled),
+html[data-visual-mode="arcadia"] .button-primary:hover:not(:disabled),
+html[data-visual-mode="arcadia"] .account-form button:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffeb99, #f5bd3d) !important;
+  transform: translateY(-1px);
+}
+
+html[data-visual-mode="arcadia"] .check-button,
+html[data-visual-mode="arcadia"] .practice-card .quiet,
+html[data-visual-mode="arcadia"] .card .quiet,
+html[data-visual-mode="arcadia"] .task-card button:not(.primary):not(.choice):not(.sentence-choice),
+html[data-visual-mode="arcadia"] .reading button:not(.primary):not(.choice):not(.sentence-choice),
+html[data-visual-mode="arcadia"] .settings button:not(.primary),
+html[data-visual-mode="arcadia"] .panel button:not(.button-primary):not(.task-item):not(.unit-tab),
+html[data-visual-mode="arcadia"] dialog .quiet,
+html[data-visual-mode="arcadia"] .quiet-button {
+  background: rgba(109, 70, 35, 0.1) !important;
+  color: var(--arc-ink-dark) !important;
+  border: 1.5px solid var(--arc-oak-mid) !important;
+  border-radius: var(--arc-radius-pill);
+  font-weight: 700;
+}
+html[data-visual-mode="arcadia"] .check-button:hover:not(:disabled),
+html[data-visual-mode="arcadia"] .practice-card .quiet:hover:not(:disabled),
+html[data-visual-mode="arcadia"] .card .quiet:hover:not(:disabled),
+html[data-visual-mode="arcadia"] .task-card button:not(.primary):not(.choice):not(.sentence-choice):hover:not(:disabled),
+html[data-visual-mode="arcadia"] .reading button:not(.primary):not(.choice):not(.sentence-choice):hover:not(:disabled),
+html[data-visual-mode="arcadia"] .quiet-button:hover:not(:disabled) {
+  background: rgba(109, 70, 35, 0.2) !important;
+}
+
+html[data-visual-mode="arcadia"] .danger {
+  background: var(--arc-crimson) !important;
+  color: #fff !important;
+  border: 2px solid #f08a8a !important;
+  border-radius: var(--arc-radius-pill) !important;
+  font-weight: 800;
+}
+
+/* =============================================================================
+ * Multiple-Choice Options, Selected, Correct, Wrong & Hint States
+ * ============================================================================= */
+html[data-visual-mode="arcadia"] .choice,
+html[data-visual-mode="arcadia"] .sentence-choice,
+html[data-visual-mode="arcadia"] .task-item,
+html[data-visual-mode="arcadia"] .unit-tab {
+  background: var(--arc-parchment-soft) !important;
+  color: var(--arc-ink-dark) !important;
+  border: 2px solid #c6a163 !important;
+  border-radius: var(--arc-radius-sm) !important;
+}
+html[data-visual-mode="arcadia"] .choice:hover:not(:disabled):not(.correct):not(.wrong),
+html[data-visual-mode="arcadia"] .sentence-choice:hover,
+html[data-visual-mode="arcadia"] .task-item:hover,
+html[data-visual-mode="arcadia"] .unit-tab:hover {
+  background: #fffdf6 !important;
+  border-color: var(--arc-arcane-blue) !important;
+}
+
+html[data-visual-mode="arcadia"] .choice.selected,
+html[data-visual-mode="arcadia"] .choice:has(input:checked),
+html[data-visual-mode="arcadia"] .sentence-choice:has(input:checked),
+html[data-visual-mode="arcadia"] .task-item.active,
+html[data-visual-mode="arcadia"] .unit-tab.active,
+html[data-visual-mode="arcadia"] nav button[aria-current="step"] {
+  background: var(--arc-selected-bg) !important;
+  border: 2.5px solid var(--arc-arcane-blue) !important;
+  color: var(--arc-ink-navy) !important;
+}
+
+html[data-visual-mode="arcadia"] .choice-letter {
+  background: rgba(139, 92, 48, 0.14) !important;
+  color: var(--arc-oak-border) !important;
+  border: 1.5px solid rgba(139, 92, 48, 0.35);
+}
+html[data-visual-mode="arcadia"] .choice.selected .choice-letter {
+  background: var(--arc-arcane-blue) !important;
+  color: #fff !important;
+  border-color: var(--arc-arcane-blue);
+}
+
+html[data-visual-mode="arcadia"] .choice.correct,
+html[data-visual-mode="arcadia"] .feedback.correct,
+html[data-visual-mode="arcadia"] .feedback.success {
+  background: var(--arc-emerald-bg) !important;
+  border: 2px solid var(--arc-emerald) !important;
+  color: var(--arc-emerald-ink) !important;
+}
+html[data-visual-mode="arcadia"] .choice.correct .choice-letter {
+  background: var(--arc-emerald) !important;
+  color: #fff !important;
+}
+
+html[data-visual-mode="arcadia"] .choice.wrong,
+html[data-visual-mode="arcadia"] .feedback.wrong,
+html[data-visual-mode="arcadia"] .feedback.error {
+  background: var(--arc-crimson-bg) !important;
+  border: 2px solid var(--arc-crimson) !important;
+  color: var(--arc-crimson-ink) !important;
+}
+html[data-visual-mode="arcadia"] .choice.wrong .choice-letter {
+  background: var(--arc-crimson) !important;
+  color: #fff !important;
+}
+
+html[data-visual-mode="arcadia"] .hint,
+html[data-visual-mode="arcadia"] .hint-panel,
+html[data-visual-mode="arcadia"] .notice,
+html[data-visual-mode="arcadia"] .inline-message,
+html[data-visual-mode="arcadia"] .simulation-notice,
+html[data-visual-mode="arcadia"] .concept-box {
+  background: var(--arc-amber-bg) !important;
+  border: 2px solid var(--arc-amber-border) !important;
+  color: var(--arc-amber-ink) !important;
+  border-radius: var(--arc-radius-sm);
+}
+
+/* Progress Bars */
+html[data-visual-mode="arcadia"] progress,
+html[data-visual-mode="arcadia"] progress::-webkit-progress-bar {
+  background: rgba(109, 70, 35, 0.2) !important;
+  border: 1.5px solid var(--arc-oak-mid);
+  border-radius: var(--arc-radius-pill);
+}
+html[data-visual-mode="arcadia"] progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #ebb02e, #ffe388) !important;
+  border-radius: var(--arc-radius-pill);
+}
+html[data-visual-mode="arcadia"] progress::-moz-progress-bar {
+  background: linear-gradient(90deg, #ebb02e, #ffe388) !important;
+  border-radius: var(--arc-radius-pill);
+}
+
+/* Readable Code & Workspace Preservation */
+html[data-visual-mode="arcadia"] .code-card,
+html[data-visual-mode="arcadia"] .terminal-card {
+  background: #10192d !important;
+  border: 2px solid var(--arc-gold) !important;
+  color: #eaf3ff !important;
+  font-family: var(--arc-font-mono);
+}
+
+/* Builder Island Top Bar Harmonization (preserves 3D canvas completely) */
+html[data-visual-mode="arcadia"] .top-bar {
+  background: linear-gradient(180deg, rgba(28, 44, 76, 0.94), rgba(18, 29, 52, 0.96)) !important;
+  border-bottom: 2px solid var(--arc-gold-line) !important;
+  color: var(--arc-ink-light) !important;
+}
+html[data-visual-mode="arcadia"] .short-instruction {
+  color: var(--arc-gold-bright) !important;
+}
+html[data-visual-mode="arcadia"] .stage-pill:not(.active) {
+  background: rgba(255, 246, 222, 0.1) !important;
+  color: var(--arc-ink-sky) !important;
+  border: 1px solid var(--arc-gold-line) !important;
+}
+
+/* Footer */
+html[data-visual-mode="arcadia"] footer,
+html[data-visual-mode="arcadia"] #footer {
+  border-top: 2px solid var(--arc-gold-line);
+  color: var(--arc-ink-sky);
+}
+html[data-visual-mode="arcadia"] footer a,
+html[data-visual-mode="arcadia"] #footer a {
+  color: var(--arc-gold-bright);
+}
+
+/* Tables & Form Controls inside Parchment */
+html[data-visual-mode="arcadia"] thead th {
+  background: var(--arc-parchment-header) !important;
+  color: var(--arc-ink-navy) !important;
+}
+html[data-visual-mode="arcadia"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-visual-mode="arcadia"] select,
+html[data-visual-mode="arcadia"] textarea {
+  background: var(--arc-parchment-soft);
+  color: var(--arc-ink-dark);
+  border: 2px solid #c6a163;
+  border-radius: 10px;
+}
+html[data-visual-mode="arcadia"] .terminal-form input {
+  background: #182434 !important;
+  color: #ffffff !important;
+  border: 1.5px solid var(--arc-gold-line) !important;
+}

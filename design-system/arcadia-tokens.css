@@ -1,0 +1,152 @@
+/* =============================================================================
+ * Arcadia Design System — Core Design Tokens (v1.0)
+ * Official source of truth for Legends of Arcadia & io Tech Academy web apps.
+ * Zero external font or CDN dependencies (100% CSP & offline classroom ready).
+ * ============================================================================= */
+
+:root {
+  color-scheme: dark light;
+
+  /* 1. Core Midnight Navy Canvas & Panels (Default: Academy Theme) */
+  --arc-navy-deep: #0e1628;
+  --arc-navy-base: #15213a;
+  --arc-navy-panel: #1c2c4c;
+  --arc-navy-elevated: #253a63;
+  --arc-bg-glow-1: rgba(56, 102, 178, 0.28);
+  --arc-bg-glow-2: rgba(230, 185, 92, 0.14);
+
+  /* 2. Burnished Gold & Oak Trim */
+  --arc-gold: #e6b95c;
+  --arc-gold-bright: #ffe388;
+  --arc-gold-deep: #b88424;
+  --arc-gold-line: rgba(230, 185, 92, 0.45);
+  --arc-oak-border: #6d4623;
+  --arc-oak-mid: #8b5c30;
+
+  /* 3. Warm Storybook Parchment Surfaces (High Readability for Ages 8-12) */
+  --arc-parchment-top: #fcf5e1;
+  --arc-parchment-bot: #f0dfb9;
+  --arc-parchment-soft: #fff9ea;
+  --arc-parchment-header: #ebd8ae;
+  --arc-parchment-inset: #f7ebd0;
+  --arc-parchment-rule: #dec594;
+
+  /* 4. Typography Ink (WCAG AA / AAA Verified) */
+  --arc-ink-dark: #251b12;
+  --arc-ink-muted: #5b452d;
+  --arc-ink-navy: #1d3154;
+  --arc-ink-light: #fdf6e3;
+  --arc-ink-sky: #cfe6ff;
+
+  /* 5. Semantic & Arcane Accent Colors */
+  --arc-arcane-cyan: #68d8ff;
+  --arc-arcane-blue: #2358a8;
+  --arc-selected-bg: #e8f1ff;
+  --arc-emerald: #26784f;
+  --arc-emerald-ink: #145435;
+  --arc-emerald-bg: #def6e8;
+  --arc-emerald-border: #3c9466;
+  --arc-amber-bg: #fff1cf;
+  --arc-amber-ink: #7d4908;
+  --arc-amber-border: #d4941a;
+  --arc-crimson: #b82b2b;
+  --arc-crimson-ink: #8e1b1b;
+  --arc-crimson-bg: #fde7e7;
+  --arc-crimson-border: #d86c6c;
+
+  /* 6. Local System Typography Stacks
+   * RULE: Never use --arc-font-display for questions, answers, reading text, or code! */
+  --arc-font-display: 'Georgia', 'Palatino Linotype', 'Book Antiqua', serif;
+  --arc-font-body: 'Trebuchet MS', 'Avenir Next', system-ui, -apple-system, sans-serif;
+  --arc-font-mono: ui-monospace, 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', monospace;
+
+  /* 7. Spacing Scale */
+  --arc-space-1: 4px;
+  --arc-space-2: 8px;
+  --arc-space-3: 12px;
+  --arc-space-4: 16px;
+  --arc-space-5: 22px;
+  --arc-space-6: 32px;
+  --arc-space-7: 48px;
+
+  /* 8. Radii */
+  --arc-radius-lg: 22px;
+  --arc-radius-md: 16px;
+  --arc-radius-sm: 11px;
+  --arc-radius-pill: 999px;
+
+  /* 9. Shadows & Elevation */
+  --arc-shadow-panel: 0 14px 36px rgba(6, 10, 22, 0.48), inset 0 1px 0 rgba(255, 244, 206, 0.22);
+  --arc-shadow-card: 0 10px 26px rgba(6, 10, 22, 0.36), inset 0 0 0 2px #d9ae5b;
+  --arc-shadow-card-hover: 0 16px 34px rgba(6, 10, 22, 0.52), 0 0 22px rgba(255, 224, 128, 0.22), inset 0 0 0 2px #f2c96b;
+  --arc-shadow-dialog: 0 22px 54px rgba(5, 8, 18, 0.68), inset 0 0 0 2px #d9ae5b;
+
+  /* 10. Motion & Animation Timing */
+  --arc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --arc-dur-fast: 140ms;
+  --arc-dur-med: 220ms;
+  --arc-dur-slow: 320ms;
+
+  /* 11. Layout Width */
+  --arc-shell-max: 1248px;
+}
+
+/* =============================================================================
+ * Environmental Location Themes (Shared Visual Identity, Distinct Atmosphere)
+ * Apply via <html data-arcadia-theme="guild"> or on any section wrapper.
+ * ============================================================================= */
+
+[data-arcadia-theme="guild"] {
+  --arc-navy-deep: #161b2e;
+  --arc-navy-base: #1f243d;
+  --arc-navy-panel: #272d4a;
+  --arc-navy-elevated: #343b5e;
+  --arc-bg-glow-1: rgba(184, 66, 62, 0.22);
+  --arc-bg-glow-2: rgba(240, 189, 82, 0.16);
+  --arc-gold: #f0bd52;
+  --arc-arcane-cyan: #ffd17a;
+}
+
+[data-arcadia-theme="shop"] {
+  --arc-navy-deep: #221713;
+  --arc-navy-base: #2d1f19;
+  --arc-navy-panel: #3a2921;
+  --arc-navy-elevated: #4b362b;
+  --arc-bg-glow-1: rgba(53, 150, 106, 0.22);
+  --arc-bg-glow-2: rgba(235, 185, 77, 0.18);
+  --arc-gold: #ebb94d;
+  --arc-arcane-cyan: #8ce8bc;
+}
+
+[data-arcadia-theme="workshop"] {
+  --arc-navy-deep: #1c1816;
+  --arc-navy-base: #26201d;
+  --arc-navy-panel: #332a26;
+  --arc-navy-elevated: #423732;
+  --arc-bg-glow-1: rgba(234, 140, 62, 0.24);
+  --arc-bg-glow-2: rgba(143, 167, 194, 0.16);
+  --arc-gold: #ea9e4b;
+  --arc-arcane-cyan: #ffbe78;
+}
+
+[data-arcadia-theme="dungeon"] {
+  --arc-navy-deep: #121324;
+  --arc-navy-base: #191a33;
+  --arc-navy-panel: #222346;
+  --arc-navy-elevated: #2d2f5c;
+  --arc-bg-glow-1: rgba(169, 125, 255, 0.24);
+  --arc-bg-glow-2: rgba(86, 224, 255, 0.18);
+  --arc-gold: #d9b66b;
+  --arc-arcane-cyan: #56e0ff;
+}
+
+[data-arcadia-theme="gallery"] {
+  --arc-navy-deep: #141b30;
+  --arc-navy-base: #1b2542;
+  --arc-navy-panel: #233156;
+  --arc-navy-elevated: #2e4070;
+  --arc-bg-glow-1: rgba(82, 212, 184, 0.22);
+  --arc-bg-glow-2: rgba(242, 203, 102, 0.18);
+  --arc-gold: #f2cb66;
+  --arc-arcane-cyan: #72f0d4;
+}
