@@ -41,6 +41,26 @@ html[data-visual-mode="arcadia"] h3 {
   font-family: var(--arc-font-display);
   color: var(--arc-gold-bright);
 }
+html[data-visual-mode="arcadia"] h1 span {
+  color: var(--arc-arcane-cyan);
+}
+html[data-visual-mode="arcadia"] .hero-art {
+  background: radial-gradient(circle at center, rgba(104, 216, 255, 0.18) 0, rgba(104, 216, 255, 0.14) 58%, transparent 59%) !important;
+}
+html[data-visual-mode="arcadia"] .art-block {
+  color: var(--arc-ink-dark) !important;
+  background: var(--arc-parchment-top) !important;
+  border-color: var(--arc-oak-border) !important;
+  box-shadow: 4px 4px 0 var(--arc-gold) !important;
+}
+html[data-visual-mode="arcadia"] .art-block.first { background: #fff1cf !important; }
+html[data-visual-mode="arcadia"] .art-block.second { background: var(--arc-parchment-soft) !important; }
+html[data-visual-mode="arcadia"] .art-block.third { background: var(--arc-emerald-bg) !important; color: var(--arc-emerald-ink) !important; }
+html[data-visual-mode="arcadia"] .section-heading p,
+html[data-visual-mode="arcadia"] .section-heading .eyebrow,
+html[data-visual-mode="arcadia"] .lesson-head .eyebrow {
+  color: var(--arc-ink-sky) !important;
+}
 
 html[data-visual-mode="arcadia"] .card h1,
 html[data-visual-mode="arcadia"] .card h2,
